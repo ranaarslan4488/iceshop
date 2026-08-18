@@ -1,59 +1,175 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Ice Cream Shop - Laravel Website
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A modern, fully dynamic ice cream shop website built with Laravel 12. Features a stunning 2026 UI with glassmorphism effects, gradient animations, and a complete admin panel for managing everything from the backend.
 
-## About Laravel
+## Features
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+### Public Website
+- **Home Page** - Hero section, specialties/categories, featured products, why choose us, CTA
+- **Products Page** - Browse all products with category filter tabs
+- **Product Detail** - Full product view with related products
+- **Contact Page** - Contact form with honeypot spam protection
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+### Admin Panel (`/admin`)
+- **Dashboard** - Stats overview (products, categories, messages), recent products
+- **Products CRUD** - Create, edit, delete products with image upload
+- **Categories CRUD** - Manage categories with icons, gradient colors, featured flags
+- **Contact Messages** - View, read, delete customer messages with unread badge counter
+- **Settings** - Fully dynamic site configuration:
+  - Brand name, tagline, description
+  - Logo & favicon upload
+  - Contact info (phone, email, address)
+  - Opening hours
+  - Social media links (Facebook, Instagram, WhatsApp, TikTok)
+  - Hero section content
+  - About section content
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### Technical Highlights
+- 100% dynamic - zero hardcoded brand names, all content from admin settings
+- Modern 2026 UI with glassmorphism, gradient orbs, scroll-reveal animations
+- Responsive design (mobile, tablet, desktop)
+- Dark/light adaptive header based on page hero background
+- Session-based admin authentication with rate limiting
+- Image upload with storage link for products, categories, logo, favicon
+- Settings cached with auto-clear on update
+- Honeypot spam protection on contact form
+- Soft deletes on products
 
-## Learning Laravel
+## Tech Stack
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+- **Backend:** Laravel 12 (PHP 8.2+)
+- **Frontend:** Blade, Tailwind CSS v4, Alpine.js
+- **Build:** Vite
+- **Database:** MySQL / MariaDB
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Installation
 
-## Laravel Sponsors
+### Requirements
+- PHP 8.2+
+- Composer
+- MySQL / MariaDB
+- Node.js (for development only)
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+### Setup
 
-### Premium Partners
+```bash
+# Clone the repo
+git clone https://github.com/ranaarslan4488/iceshop.git
+cd iceshop
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+# Install PHP dependencies
+composer install
 
-## Contributing
+# Copy environment file
+cp .env.example .env
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+# Configure your database in .env
+# DB_DATABASE=your_database
+# DB_USERNAME=your_username
+# DB_PASSWORD=your_password
 
-## Code of Conduct
+# Generate app key
+php artisan key:generate
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+# Run migrations and seed
+php artisan migrate --seed
 
-## Security Vulnerabilities
+# Create storage symlink
+php artisan storage:link
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+### Default Admin Login
+- **Email:** admin@alphagelato.com
+- **Password:** password
+
+> Change these immediately after first login.
+
+### Development
+
+```bash
+# Install Node dependencies
+npm install
+
+# Run dev server with hot reload
+npm run dev
+
+# Build for production
+npm run build
+```
+
+## Deployment (Shared Hosting / Namecheap)
+
+### File Structure on Server
+```
+/home/youruser/
+├── iceshop/               <- Full Laravel project (outside public_html)
+│   ├── app/
+│   ├── bootstrap/
+│   ├── config/
+│   ├── database/
+│   ├── resources/
+│   ├── routes/
+│   ├── storage/
+│   ├── vendor/
+│   └── .env
+└── public_html/           <- Domain root (only public files)
+    ├── build/
+    ├── storage -> symlink
+    ├── .htaccess
+    ├── index.php           <- Modified paths
+    ├── favicon.ico
+    └── robots.txt
+```
+
+### Steps
+
+1. Upload project to `/home/youruser/iceshop/`
+2. Copy `public/` contents to `public_html/`
+3. Edit `public_html/index.php`:
+   ```php
+   require __DIR__.'/../iceshop/vendor/autoload.php';
+   $app = require_once __DIR__.'/../iceshop/bootstrap/app.php';
+   ```
+4. Create `.env` with production settings (`APP_DEBUG=false`)
+5. Run via SSH:
+   ```bash
+   cd /home/youruser/iceshop
+   php artisan key:generate
+   php artisan migrate --seed
+   php artisan storage:link
+   php artisan config:cache
+   php artisan route:cache
+   php artisan view:cache
+   chmod -R 775 storage bootstrap/cache
+   ```
+6. Fix storage symlink if needed:
+   ```bash
+   ln -s /home/youruser/iceshop/storage/app/public /home/youruser/public_html/storage
+   ```
+
+## Project Structure
+
+```
+app/
+├── Http/Controllers/
+│   ├── Admin/              # Admin controllers (Auth, Dashboard, Products, Categories, Settings, Messages)
+│   ├── HomeController.php
+│   ├── ProductController.php
+│   └── ContactController.php
+├── Models/                 # Product, Category, ContactMessage, Setting, User
+├── Middleware/              # AdminMiddleware
+└── Providers/              # SettingsServiceProvider (global settings sharing)
+
+resources/views/
+├── layouts/                # app.blade.php (public), admin.blade.php
+├── public/                 # home, products, product-detail, contact
+└── admin/                  # dashboard, login, products/, categories/, messages/, settings
+```
 
 ## License
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+This project is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+
+---
+
+Developed by [ClickPayShop](mailto:info@clickpayshop.com)
