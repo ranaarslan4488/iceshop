@@ -27,6 +27,7 @@ class SettingController extends Controller
             'contact_phone', 'contact_email', 'contact_address',
             'hours_weekday', 'hours_weekend', 'hours_sunday',
             'social_facebook', 'social_instagram', 'social_whatsapp', 'social_tiktok',
+            'social_twitter', 'social_linkedin', 'social_youtube', 'social_pinterest',
             'hero_title', 'hero_subtitle', 'hero_description',
             'about_title', 'about_description',
             'currency_symbol',

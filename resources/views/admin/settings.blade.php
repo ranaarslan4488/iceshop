@@ -159,7 +159,24 @@
                 <label class="block text-sm font-semibold text-gray-700 mb-2">TikTok</label>
                 <input type="url" name="social_tiktok" value="{{ $settings['social_tiktok'] ?? '' }}" class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-brand-primary/30 focus:border-brand-primary outline-none transition-all" placeholder="https://tiktok.com/@...">
             </div>
+            <div>
+                <label class="block text-sm font-semibold text-gray-700 mb-2">X (Twitter)</label>
+                <input type="url" name="social_twitter" value="{{ $settings['social_twitter'] ?? '' }}" class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-brand-primary/30 focus:border-brand-primary outline-none transition-all" placeholder="https://x.com/...">
+            </div>
+            <div>
+                <label class="block text-sm font-semibold text-gray-700 mb-2">LinkedIn</label>
+                <input type="url" name="social_linkedin" value="{{ $settings['social_linkedin'] ?? '' }}" class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-brand-primary/30 focus:border-brand-primary outline-none transition-all" placeholder="https://linkedin.com/company/...">
+            </div>
+            <div>
+                <label class="block text-sm font-semibold text-gray-700 mb-2">YouTube</label>
+                <input type="url" name="social_youtube" value="{{ $settings['social_youtube'] ?? '' }}" class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-brand-primary/30 focus:border-brand-primary outline-none transition-all" placeholder="https://youtube.com/@...">
+            </div>
+            <div>
+                <label class="block text-sm font-semibold text-gray-700 mb-2">Pinterest</label>
+                <input type="url" name="social_pinterest" value="{{ $settings['social_pinterest'] ?? '' }}" class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-brand-primary/30 focus:border-brand-primary outline-none transition-all" placeholder="https://pinterest.com/...">
+            </div>
         </div>
+        <p class="text-xs text-gray-400 mt-4">Leave a field empty to hide that icon from the footer and the sticky side bar.</p>
     </div>
 
     {{-- Hero Section --}}
